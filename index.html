@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KP-Digital - Monitoramento de Pressão</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+</head>
+<body>
+    <div class="industrial-panel">
+        <header class="panel-header">
+            <h1><i class="fas fa-tachometer-alt"></i> MONITORAMENTO KP-DIGITAL</h1>
+            <div class="system-status">
+                <span class="status-indicator active"></span>
+                <span>SISTEMA OPERACIONAL</span>
+                <span class="current-time" id="currentTime"></span>
+            </div>
+        </header>
+
+        <div class="panel-subheader">
+            <h2><i class="fas fa-snowflake"></i> Sistema de Refrigeração Industrial</h2>
+        </div>
+
+        <div class="gauges-grid">
+            <!-- Display de Pressão Baixa -->
+            <div class="digital-gauge-container">
+                <div class="gauge-header">
+                    <h3><i class="fas fa-arrow-down"></i> PRESSÃO BAIXA (SUCÇÃO)</h3>
+                    <div class="gauge-alarm" id="lowPressureAlarm"></div>
+                </div>
+                <div class="digital-display" id="digitalLow">
+                    <div class="display-value">000</div>
+                    <div class="display-unit">PSI</div>
+                    <div class="display-bar">
+                        <div class="bar-fill" id="lowPressureBar"></div>
+                    </div>
+                </div>
+                <div class="gauge-footer">
+                    <div class="gauge-range">Faixa: 0-200 PSI</div>
+                    <div class="gauge-status" id="lowPressureStatus">Normal</div>
+                </div>
+            </div>
+
+            <!-- Display de Pressão Alta -->
+            <div class="digital-gauge-container">
+                <div class="gauge-header">
+                    <h3><i class="fas fa-arrow-up"></i> PRESSÃO ALTA (DESCARGA)</h3>
+                    <div class="gauge-alarm" id="highPressureAlarm"></div>
+                </div>
+                <div class="digital-display" id="digitalHigh">
+                    <div class="display-value">000</div>
+                    <div class="display-unit">PSI</div>
+                    <div class="display-bar">
+                        <div class="bar-fill" id="highPressureBar"></div>
+                    </div>
+                </div>
+                <div class="gauge-footer">
+                    <div class="gauge-range">Faixa: 0-500 PSI</div>
+                    <div class="gauge-status" id="highPressureStatus">Normal</div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="control-panel">
+            <button id="refreshBtn"><i class="fas fa-sync-alt"></i> ATUALIZAR</button>
+            <button id="alarmResetBtn"><i class="fas fa-bell-slash"></i> RESET ALARMES</button>
+        </div>
+
+        <div class="alarm-panel" id="alarmPanel">
+            <div class="alarm-header">
+                <h3><i class="fas fa-exclamation-triangle"></i> ALARMES ATIVOS <span class="alarm-counter">0</span></h3>
+            </div>
+            <div class="alarm-list" id="alarmList">
+                <div class="no-alarms">NENHUM ALARME ATIVO</div>
+            </div>
+        </div>
+
+        <!-- MENU DE CONFIGURAÇÃO -->
+        <div class="config-panel">
+            <h3><i class="fas fa-cogs"></i> CONFIGURAÇÕES DO SISTEMA</h3>
+
+            <div class="config-section">
+                <h4>KP-Digital Baixa</h4>
+                <label for="rearmeBaixa">OFF:(PSI)</label></label>
+                <input type="number" id="rearmeBaixa" min="0" max="150" step="1" value="5">
+
+                <label for="diferencialBaixa">REARME:</label>
+                <select id="diferencialBaixa">
+                    <option value="0">0</option>
+                    <option value="5">5</option>
+                    <option value="10">10</option>
+                    <option value="15">15</option>
+                    <option value="20">20</option>
+                    <option value="25">25</option>
+                    <option value="30">30</option>
+                    <option value="35">35</option>
+                    <option value="40">40</option>
+                    <option value="45">45</option>
+                    <option value="50">50</option>
+                </select>
+            </div>
+
+            <div class="config-section">
+                <h4>KP-Digital de Alta</h4>
+                <label for="desligamentoAlta">OFF: (PSI):</label>
+                <input type="number" id="desligamentoAlta" min="0" max="500" step="1" value="300">
+            </div>
+
+            <div class="config-actions">
+                <button id="saveConfigBtn"><i class="fas fa-save"></i> SALVAR CONFIGURAÇÕES</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="digital-gauges.js"></script>
+</body>
+</html>
